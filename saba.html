@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#ffd1e8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>🌸 آزمون هدیه‌های آسمان ششم 🌸</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
+<style>
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent; /* حذف فلاش آبی روی موبایل */
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    height: 100dvh; /* ارتفاع واقعی روی موبایل با نوار آدرس */
+    overflow: hidden;
+    overscroll-behavior: none; /* جلوگیری از کشیدن صفحه */
+  }
+
+  body {
+    font-family: Vazirmatn, 'Segoe UI', Tahoma, sans-serif;
+    background: linear-gradient(180deg, #ffd1e8 0%, #f3d9ff 50%, #d8e8ff 100%);
+    color: #5b2a4a;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+  }
+
+  button {
+    font-family: inherit;
+    touch-action: manipulation; /* جلوگیری از زوم دابل‌تپ */
+    cursor: pointer;
+  }
+
+  #app {
+    position: relative;
+    height: 100vh;
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+    overflow: hidden;
+  }
+
+  /* ---------- تزئینات شناور ---------- */
+  .decorations {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+  }
+  .dec {
+    position: absolute;
+    color: #ff9ec7;
+    font-size: 24px;
+    opacity: 0.55;
+    animation: float 6s ease-in-out infinite;
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0) rotate(0); }
+    50% { transform: translateY(-10px) rotate(10deg); }
+  }
+  .dec:nth-child(1) { top: 8%; left: 5%; font-size: 30px; animation-delay: 0s; }
+  .dec:nth-child(2) { top: 12%; right: 6%; font-size: 22px; animation-delay: 1s; }
+  .dec:nth-child(3) { bottom: 12%; left: 8%; font-size: 26px; animation-delay: 2s; }
+  .dec:nth-child(4) { bottom: 15%; right: 5%; font-size: 28px; animation-delay: 0.5s; }
+  .dec:nth-child(5) { top: 45%; left: 3%; font-size: 18px; animation-delay: 1.5s; }
+  .dec:nth-child(6) { top: 50%; right: 4%; font-size: 20px; animation-delay: 2.5s; }
+
+  /* ---------- نوار بالا ---------- */
+  .top-bar {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 12px 14px 8px;
+    flex-shrink: 0;
+  }
+
+  .exit-btn {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(255, 255, 255, 0.85);
+    color: #be185d;
+    font-size: 20px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 8px rgba(190, 24, 93, 0.15);
+    transition: transform 0.15s, background 0.15s;
+    flex-shrink: 0;
+  }
+  .exit-btn:active {
+    transform: scale(0.92);
+    background: #ffe0ef;
+  }
+
+  .title {
+    font-size: 14px;
+    font-weight: 700;
+    color: #8b4a7a;
+    text-align: center;
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .score-box {
+    background: rgba(255, 255, 255, 0.85);
+    color: #be185d;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 8px 12px;
+    border-radius: 999px;
+    box-shadow: 0 2px 8px rgba(190, 24, 93, 0.1);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  /* ---------- نوار پیشرفت ---------- */
+  .progress-wrap {
+    position: relative;
+    z-index: 2;
+    padding: 0 16px 12px;
+    flex-shrink: 0;
+  }
+  .progress-track {
+    height: 10px;
+    background: rgba(255, 255, 255, 0.6);
+    border-radius: 999px;
+    overflow: hidden;
+    box-shadow: inset 0 1px 2px rgba(190, 24, 93, 0.08);
+  }
+  .progress-bar {
+    height: 100%;
+    width: 0;
+    background: linear-gradient(90deg, #ec4899, #a855f7);
+    border-radius: 999px;
+    transition: width 0.5s ease;
+  }
+
+  /* ---------- محتوا ---------- */
+  .main {
+    position: relative;
+    z-index: 2;
+    flex: 1;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 0 14px 20px;
+  }
+
+  .card {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 22px;
+    padding: 18px 16px;
+    box-shadow: 0 8px 24px rgba(190, 24, 93, 0.12), 0 2px 6px rgba(190, 24, 93, 0.06);
+    border: 2px solid rgba(255, 182, 217, 0.4);
+  }
+
+  .q-counter {
+    font-size: 12px;
+    font-weight: 700;
+    color: #b07aa0;
+    text-align: center;
+    margin-bottom: 10px;
+  }
+
+  .question {
+    font-size: 16px;
+    font-weight: 700;
+    color: #5b2a4a;
+    line-height: 1.9;
+    text-align: center;
+    margin: 0 0 16px;
+  }
+
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 56px;          /* حداقل ابعاد مناسب لمس */
+    padding: 12px;
+    background: #fff5fb;
+    border: 2px solid #ffd6ea;
+    border-radius: 16px;
+    text-align: right;
+    font-size: 14px;
+    font-weight: 600;
+    color: #5b2a4a;
+    transition: transform 0.15s, background 0.15s, border-color 0.15s;
+    position: relative;
+  }
+
+  .option:active:not(.correct):not(.wrong) {
+    transform: scale(0.98);
+    background: #ffe4f2;
+    border-color: #ff9ec7;
+  }
+
+  .opt-num {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: #ffc2dd;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+
+  .opt-text {
+    flex: 1;
+    line-height: 1.7;
+  }
+
+  .opt-mark {
+    font-size: 20px;
+    font-weight: 900;
+    width: 24px;
+    text-align: center;
+    flex-shrink: 0;
+  }
+
+  .option.correct {
+    background: #d1fae5;
+    border-color: #6ee7b7;
+    color: #047857;
+  }
+  .option.correct .opt-num { background: #10b981; }
+  .option.correct .opt-mark { color: #047857; }
+
+  .option.wrong {
+    background: #ffe4e6;
+    border-color: #fda4af;
+    color: #be123c;
+  }
+  .option.wrong .opt-num { background: #f43f5e; }
+  .option.wrong .opt-mark { color: #be123c; }
+
+  .feedback {
+    text-align: center;
+    font-size: 13px;
+    font-weight: 700;
+    margin-top: 14px;
+    min-height: 20px;
+    padding: 0 6px;
+  }
+  .feedback.ok { color: #047857; }
+  .feedback.bad { color: #be123c; }
+
+  /* ---------- پوشش‌ها (نتیجه و خروج) ---------- */
+  .result-overlay,
+  .exit-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(91, 42, 74, 0.55);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 10;
+    animation: fadeIn 0.3s ease;
+  }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  .hidden { display: none !important; }
+
+  .result-card,
+  .exit-card {
+    background: white;
+    border-radius: 26px;
+    padding: 28px 22px;
+    text-align: center;
+    max-width: 400px;
+    width: 100%;
+    box-shadow: 0 20px 50px rgba(91, 42, 74, 0.3);
+    animation: popIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    border: 3px solid #ffd6ea;
+  }
+  @keyframes popIn {
+    from { transform: scale(0.85); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+
+  .result-icon,
+  .exit-icon {
+    font-size: 62px;
+    margin-bottom: 8px;
+    animation: bounce 1.5s ease-in-out infinite;
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+  .result-score {
+    font-size: 18px;
+    font-weight: 800;
+    color: #5b2a4a;
+    margin-bottom: 10px;
+  }
+
+  .result-msg,
+  .exit-msg {
+    font-size: 14px;
+    font-weight: 600;
+    color: #8b4a7a;
+    line-height: 1.9;
+    margin-bottom: 22px;
+  }
+
+  .btn-primary {
+    width: 100%;
+    padding: 16px;
+    font-size: 15px;
+    font-weight: 800;
+    color: white;
+    background: linear-gradient(135deg, #ec4899, #a855f7);
+    border: none;
+    border-radius: 16px;
+    box-shadow: 0 6px 18px rgba(236, 72, 153, 0.35);
+    transition: transform 0.15s;
+  }
+  .btn-primary:active { transform: scale(0.96); }
+
+  .btn-secondary {
+    width: 100%;
+    padding: 14px;
+    font-size: 14px;
+    font-weight: 700;
+    color: #be185d;
+    background: #ffe0ef;
+    border: none;
+    border-radius: 16px;
+    transition: transform 0.15s, background 0.15s;
+  }
+  .btn-secondary:active {
+    transform: scale(0.96);
+    background: #ffc2dd;
+  }
+
+  /* ---------- گوشی‌های کوچک ---------- */
+  @media (max-height: 640px) {
+    .question { font-size: 15px; margin-bottom: 12px; }
+    .option { min-height: 50px; padding: 10px; font-size: 13px; }
+    .opt-num { width: 30px; height: 30px; font-size: 13px; }
+  }
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="decorations" aria-hidden="true">
+    <span class="dec">♥</span>
+    <span class="dec">💕</span>
+    <span class="dec">♥</span>
+    <span class="dec">💗</span>
+    <span class="dec">♡</span>
+    <span class="dec">💖</span>
+  </div>
+
+  <header class="top-bar">
+    <button id="exitBtn" class="exit-btn" aria-label="خروج">✕</button>
+    <div class="title">🌸 آزمون هدیه‌ها 🌸</div>
+    <div class="score-box">🌸 <span id="score">۰</span></div>
+  </header>
+
+  <div class="progress-wrap">
+    <div class="progress-track">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+  </div>
+
+  <main class="main">
+    <div class="card">
+      <div class="q-counter" id="qCounter">سوال ۱ از ۹</div>
+      <h2 class="question" id="question"></h2>
+      <div class="options" id="options"></div>
+      <div class="feedback" id="feedback"></div>
+    </div>
+  </main>
+
+  <!-- صفحهٔ نتیجه -->
+  <div class="result-overlay hidden" id="resultOverlay">
+    <div class="result-card">
+      <div class="result-icon" id="resultIcon">🏆</div>
+      <div class="result-score" id="resultScore"></div>
+      <div class="result-msg" id="resultMsg"></div>
+      <button class="btn-primary" id="restartBtn">🌸 دوباره بازی کن 🌸</button>
+    </div>
+  </div>
+
+  <!-- پیام خروج -->
+  <div class="exit-overlay hidden" id="exitOverlay">
+    <div class="exit-card">
+      <div class="exit-icon">👋</div>
+      <div class="exit-msg" id="exitMsg">
+        برای خروج کامل، این تب مرورگر را ببندید
+      </div>
+      <button class="btn-secondary" id="exitOverlayClose">باشه، ادامه می‌دهم</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ============================================================
+  //  سوالات: درس ۱ تا ۹ هدیه‌های آسمان ششم
+  // ============================================================
+  const QUESTIONS = [
+    {
+      q: "منظور از «خدای جهانیان» در اولین آیهٔ سورهٔ حمد چیست؟",
+      options: [
+        "خدایی که فقط خالق این دنیاست",
+        "خدایی که هم خالق این دنیا و هم خالق آخرت است",
+        "خدایی که فقط به اعمال انسان‌ها در این دنیا رسیدگی می‌کند",
+        "خدایی که تنها مالک کوه‌ها و دریاهاست"
+      ],
+      answer: 1
+    },
+    {
+      q: "اولین پیامبر خدا و آخرین پیامبر خدا به ترتیب چه کسانی هستند؟",
+      options: [
+        "حضرت نوح (ع) و حضرت موسی (ع)",
+        "حضرت ابراهیم (ع) و حضرت عیسی (ع)",
+        "حضرت آدم (ع) و حضرت محمد (ص)",
+        "حضرت آدم (ع) و حضرت عیسی (ع)"
+      ],
+      answer: 2
+    },
+    {
+      q: "کدام جمله دربارهٔ قیام امام حسین (ع) درست است؟",
+      options: [
+        "امام حسین (ع) برای به دست آوردن قدرت قیام کرد",
+        "امام حسین (ع) در برابر یزید ایستاد و حاضر به بیعت با او نشد",
+        "امام حسین (ع) به دستور یزید قیام کرد",
+        "امام حسین (ع) در مدینه با یزید بیعت کرد و سپس قیام کرد"
+      ],
+      answer: 1
+    },
+    {
+      q: "«امر به معروف و نهی از منکر» به چه معناست؟",
+      options: [
+        "دعوت دیگران به کارهای خوب و بازداشتن آنان از کارهای بد",
+        "فقط انجام کارهای خوب توسط خود انسان",
+        "جلوگیری از انجام هر کاری توسط دیگران",
+        "تشویق دیگران به انجام کارهای مورد علاقهٔ خودشان"
+      ],
+      answer: 0
+    },
+    {
+      q: "صفوان که بود و شغلش چه بود؟",
+      options: [
+        "یکی از یاران امام کاظم (ع) که شتر کرایه می‌داد",
+        "یکی از یاران امام حسین (ع) که کشاورز بود",
+        "یکی از یاران امام رضا (ع) که تاجر بود",
+        "یکی از یاران امام جواد (ع) که نجار بود"
+      ],
+      answer: 0
+    },
+    {
+      q: "چرا خداوند امامان (ع) را پیشوای ما قرار داده است؟",
+      options: [
+        "زیرا آنان از ما ثروتمندتر هستند",
+        "زیرا آنان از خود ما نسبت به ما دلسوزتر و مهربان‌ترند",
+        "زیرا آنان از ما قوی‌تر هستند",
+        "زیرا آنان در شهرهای بزرگ زندگی می‌کردند"
+      ],
+      answer: 1
+    },
+    {
+      q: "علامه حلی در راه زیارت امام زمان (عج) در دل چه ذکری می‌گفت؟",
+      options: [
+        "لا اله الا الله",
+        "یا مهدی ادرکنی",
+        "یا الله",
+        "سبحان الله"
+      ],
+      answer: 1
+    },
+    {
+      q: "در زمان غیبت امام زمان (عج) وظیفهٔ ما چیست؟",
+      options: [
+        "هیچ کاری نمی‌توانیم انجام دهیم و باید صبر کنیم",
+        "از مراجع تقلید دینی و دستوراتشان پیروی کنیم",
+        "خودمان مستقیم با امام زمان ارتباط برقرار کنیم",
+        "فقط به دعا خواندن بسنده کنیم"
+      ],
+      answer: 1
+    },
+    {
+      q: "کدام گزینه دربارهٔ «زندگی در دنیا و آخرت» درست است؟",
+      options: [
+        "زندگی در دنیا همیشگی است و زندگی در آخرت موقتی",
+        "زندگی در دنیا موقتی است و مردم فرصت دارند آخرت خود را آباد کنند",
+        "زندگی در دنیا و آخرت دقیقاً یکسان است",
+        "انسان‌ها فقط در دنیا زندگی می‌کنند و آخرتی وجود ندارد"
+      ],
+      answer: 1
+    }
+  ];
+
+  const FA_NUMS = '۱۲۳۴';
+  const fa = n => String(n).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
+  const $ = id => document.getElementById(id);
+
+  let current = 0;
+  let score = 0;
+  let locked = false;
+
+  // ---------- نمایش سوال ----------
+  function render() {
+    if (current >= QUESTIONS.length) { showResult(); return; }
+
+    locked = false;
+    const q = QUESTIONS[current];
+
+    $('qCounter').textContent = `سوال ${fa(current + 1)} از ${fa(QUESTIONS.length)}`;
+    $('score').textContent = fa(score);
+    $('question').textContent = q.q;
+    $('feedback').textContent = '';
+    $('feedback').className = 'feedback';
+
+    $('progressBar').style.width = (current / QUESTIONS.length * 100) + '%';
+
+    const opts = $('options');
+    opts.innerHTML = '';
+
+    q.options.forEach((text, i) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'option';
+      btn.innerHTML = `
+        <span class="opt-num">${FA_NUMS[i]}</span>
+        <span class="opt-text">${text}</span>
+        <span class="opt-mark"></span>
+      `;
+      btn.addEventListener('click', () => choose(i, btn));
+      opts.appendChild(btn);
+    });
+
+    document.querySelector('.main').scrollTop = 0;
+  }
+
+  // ---------- انتخاب گزینه ----------
+  function choose(idx, btn) {
+    if (locked) return;
+    const q = QUESTIONS[current];
+
+    if (idx === q.answer) {
+      // پاسخ درست
+      locked = true;
+      btn.classList.add('correct');
+      btn.querySelector('.opt-mark').textContent = '✓';
+      $('feedback').textContent = '🌸 آفرین! پاسخ درست بود.';
+      $('feedback').className = 'feedback ok';
+
+      score++;
+      $('score').textContent = fa(score);
+
+      setTimeout(() => { current++; render(); }, 1000);
+    } else {
+      // پاسخ غلط ← نمایش درست + رفتن به سوال بعد
+      locked = true;
+      btn.classList.add('wrong');
+      btn.querySelector('.opt-mark').textContent = '✗';
+
+      const correctBtn = $('options').children[q.answer];
+      correctBtn.classList.add('correct');
+      correctBtn.querySelector('.opt-mark').textContent = '✓';
+
+      $('feedback').textContent = `💔 اشتباه بود! پاسخ درست: «${q.options[q.answer]}»`;
+      $('feedback').className = 'feedback bad';
+
+      setTimeout(() => { current++; render(); }, 1400);
+    }
+  }
+
+  // ---------- نتیجه ----------
+  function showResult() {
+    $('progressBar').style.width = '100%';
+    const total = QUESTIONS.length;
+
+    let icon, msg;
+    if (score === total) {
+      icon = '🏆'; msg = 'عالی بود گلم! همه را درست جواب دادی ✨';
+    } else if (score >= total / 2) {
+      icon = '🌟'; msg = 'خوب بود! کمی تمرین بیشتر و عالی می‌شوی 💕';
+    } else {
+      icon = '💗'; msg = 'اشکالی ندارد، دوباره تلاش کن 🌸';
+    }
+
+    $('resultIcon').textContent = icon;
+    $('resultScore').textContent = `امتیاز تو: ${fa(score)} از ${fa(total)}`;
+    $('resultMsg').textContent = msg;
+    $('resultOverlay').classList.remove('hidden');
+  }
+
+  function restart() {
+    current = 0;
+    score = 0;
+    $('resultOverlay').classList.add('hidden');
+    render();
+  }
+
+  // ---------- خروج ----------
+  function exitGame() {
+    if (!confirm('از بازی خارج می‌شی؟')) return;
+
+    // اگر در حالت تمام‌صفحه بودیم، خارج شو
+    if (document.fullscreenElement) {
+      document.exitFullscreen().catch(() => {});
+    }
+
+    // تلاش برای بستن تب
+    try { window.close(); } catch (e) {}
+
+    // اگر تب بسته نشد، پیام راهنما نشان بده
+    setTimeout(() => {
+      if (!document.hidden) {
+        $('exitOverlay').classList.remove('hidden');
+      }
+    }, 400);
+  }
+
+  // ---------- رویدادها ----------
+  $('exitBtn').addEventListener('click', exitGame);
+  $('restartBtn').addEventListener('click', restart);
+  $('exitOverlayClose').addEventListener('click', () => {
+    $('exitOverlay').classList.add('hidden');
+  });
+
+  // جلوگیری از زوم دابل‌تپ روی iOS
+  let lastTouch = 0;
+  document.addEventListener('touchend', e => {
+    const now = Date.now();
+    if (now - lastTouch <= 300) e.preventDefault();
+    lastTouch = now;
+  }, { passive: false });
+
+  // شروع
+  render();
+</script>
+</body>
+</html>
